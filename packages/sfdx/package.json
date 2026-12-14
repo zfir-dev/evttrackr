@@ -42,5 +42,13 @@
     "**/lwc/**": [
       "sfdx-lwc-jest -- --bail --findRelatedTests --passWithNoTests"
     ]
+  },
+  "overrides": {
+    "@lwc/eslint-plugin-lwc": {
+      "minimatch": "^11.0.8"
+    },
+    "@salesforce/eslint-config-lwc": {
+      "@babel/core": "^7.29.6"
+    }
   }
 }
