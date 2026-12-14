@@ -1,0 +1,77 @@
+<template>
+  <lightning-card title="Ticket check-in" icon-name="custom:custom45">
+    <div class="slds-p-horizontal_medium">
+      <template lwc:if={scanAvailable}>
+        <lightning-button
+          class="slds-show slds-m-bottom_medium"
+          variant="brand"
+          label="Scan QR code"
+          icon-name="utility:scan"
+          data-id="scan"
+          disabled={busy}
+          onclick={handleScan}
+        ></lightning-button>
+      </template>
+      <template lwc:else>
+        <p
+          class="slds-text-color_weak slds-m-bottom_small"
+          data-id="no-scanner"
+        >
+          Scanning works in the Salesforce mobile app. Type the ticket code
+          instead.
+        </p>
+      </template>
+      <lightning-input
+        label="Ticket code"
+        placeholder="XXXX-XXXX-XXXX-XXXX"
+        data-id="code"
+        value={code}
+        onchange={handleCodeChange}
+      ></lightning-input>
+      <lightning-button
+        class="slds-show slds-m-top_small"
+        label="Check in"
+        data-id="manual"
+        disabled={manualDisabled}
+        onclick={handleManual}
+      ></lightning-button>
+
+      <template lwc:if={busy}>
+        <lightning-spinner
+          alternative-text="Checking in"
+          size="small"
+        ></lightning-spinner>
+      </template>
+      <template lwc:if={result}>
+        <div class={resultClass} data-id="result" role="status">
+          <p class="slds-text-heading_small">{result.message}</p>
+          <template lwc:if={result.attendeeName}>
+            <p data-id="attendee">{result.attendeeName}</p>
+          </template>
+          <template lwc:if={result.eventName}>
+            <p>{result.eventName}</p>
+          </template>
+          <template lwc:if={result.checkedInAt}>
+            <p>
+              Checked in at
+              <lightning-formatted-date-time
+                value={result.checkedInAt}
+                hour="2-digit"
+                minute="2-digit"
+              ></lightning-formatted-date-time>
+            </p>
+          </template>
+        </div>
+      </template>
+      <template lwc:if={error}>
+        <p
+          class="slds-text-color_error slds-m-top_medium"
+          data-id="error"
+          role="alert"
+        >
+          {error}
+        </p>
+      </template>
+    </div>
+  </lightning-card>
+</template>

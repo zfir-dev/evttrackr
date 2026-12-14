@@ -1,0 +1,8 @@
+.evt-card {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.evt-description {
+  white-space: pre-line;
+}
