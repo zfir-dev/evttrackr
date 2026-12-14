@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>EvtTrackr</application>
+        <visible>true</visible>
+    </applicationVisibilities>
     <classAccesses>
         <apexClass>EvtCheckInController</apexClass>
         <enabled>true</enabled>
@@ -121,4 +125,16 @@
         <apexPage>EvtTicket</apexPage>
         <enabled>true</enabled>
     </pageAccesses>
+    <tabSettings>
+        <tab>evttrackr_EvtTrackrEvent__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>evttrackr_EvtTrackrTicket__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>EvtCheckIn</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
 </PermissionSet>
