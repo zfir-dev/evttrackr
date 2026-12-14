@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>evttrackr_EventName__c</fullName>
+    <description>Name of the event, for email templates and list views.</description>
+    <label>Event Name</label>
+    <externalId>false</externalId>
+    <formula>evttrackr_EvtTrackrEvent__r.Name</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

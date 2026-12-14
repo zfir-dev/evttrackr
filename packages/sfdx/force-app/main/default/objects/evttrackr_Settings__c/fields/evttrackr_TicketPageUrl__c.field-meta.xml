@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>evttrackr_TicketPageUrl__c</fullName>
+    <description>Full URL of the public ticket page, without query string.</description>
+    <label>Ticket Page URL</label>
+    <externalId>false</externalId>
+    <inlineHelpText>For example https://example.my.salesforce-sites.com/events/EvtTicket</inlineHelpText>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Url</type>
+</CustomField>
