@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>evttrackr_TicketCode__c</fullName>
+    <description>Unique random code encoded in the QR code and used for check-in.</description>
+    <label>Ticket Code</label>
+    <caseSensitive>false</caseSensitive>
+    <externalId>true</externalId>
+    <inlineHelpText>Random code encoded in the ticket QR code. Generated automatically.</inlineHelpText>
+    <length>32</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

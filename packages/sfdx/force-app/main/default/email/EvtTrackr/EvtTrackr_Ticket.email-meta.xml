@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Sent to attendees after they register: their ticket code and a link to the ticket page with the QR code. Related-to object: EvtTrackr ticket.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>EvtTrackr Ticket</name>
+    <style>none</style>
+    <subject>Your ticket for {!evttrackr_EvtTrackrTicket__c.evttrackr_EventName__c}</subject>
+    <type>text</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

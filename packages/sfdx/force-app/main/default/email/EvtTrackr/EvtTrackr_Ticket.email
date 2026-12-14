@@ -1,0 +1,12 @@
+Hello {!evttrackr_EvtTrackrTicket__c.evttrackr_AttendeeName__c},
+
+You're registered for {!evttrackr_EvtTrackrTicket__c.evttrackr_EventName__c}.
+
+Your ticket code: {!evttrackr_EvtTrackrTicket__c.evttrackr_TicketCode__c}
+
+Open your ticket and its QR code here, and show it at the door:
+{!evttrackr_EvtTrackrTicket__c.evttrackr_TicketUrl__c}
+
+If the link doesn't open, give your ticket code at check-in instead.
+
+See you there!

@@ -1,0 +1,105 @@
+<template>
+  <article class="slds-card evt-card">
+    <div class="slds-card__body slds-card__body_inner slds-p-around_medium">
+      <template lwc:if={loading}>
+        <lightning-spinner
+          alternative-text="Loading event"
+          size="medium"
+        ></lightning-spinner>
+      </template>
+      <template lwc:elseif={loadError}>
+        <p class="slds-text-color_error" data-id="load-error">{loadError}</p>
+      </template>
+      <template lwc:else>
+        <h1
+          class="slds-text-heading_large slds-m-bottom_small"
+          data-id="event-name"
+        >
+          {event.name}
+        </h1>
+        <dl class="slds-list_horizontal slds-wrap slds-m-bottom_small">
+          <template lwc:if={event.startDateTime}>
+            <dt class="slds-item_label slds-text-color_weak">When</dt>
+            <dd class="slds-item_detail">
+              <lightning-formatted-date-time
+                value={event.startDateTime}
+                weekday="long"
+                year="numeric"
+                month="long"
+                day="numeric"
+                hour="2-digit"
+                minute="2-digit"
+              ></lightning-formatted-date-time>
+            </dd>
+          </template>
+          <template lwc:if={event.venue}>
+            <dt class="slds-item_label slds-text-color_weak">Where</dt>
+            <dd class="slds-item_detail">{event.venue}</dd>
+          </template>
+        </dl>
+        <template lwc:if={event.description}>
+          <p class="evt-description slds-m-bottom_medium">
+            {event.description}
+          </p>
+        </template>
+
+        <template lwc:if={ticketCode}>
+          <div class="slds-m-top_medium" data-id="success">
+            <p class="slds-text-heading_small slds-m-bottom_small">
+              You're registered. Keep this ticket, we've also emailed it to you.
+            </p>
+            <c-evt-ticket ticket-code={ticketCode}></c-evt-ticket>
+          </div>
+        </template>
+        <template lwc:elseif={event.isFull}>
+          <p class="slds-text-color_error" data-id="full">
+            Sorry, this event is full.
+          </p>
+        </template>
+        <template lwc:else>
+          <template lwc:if={hasSpotsLeft}>
+            <p class="slds-text-color_weak slds-m-bottom_small" data-id="spots">
+              {spotsLabel}
+            </p>
+          </template>
+          <lightning-input
+            label="Full name"
+            name="attendeeName"
+            data-id="name"
+            required
+            max-length="120"
+            value={attendeeName}
+            onchange={handleNameChange}
+          ></lightning-input>
+          <lightning-input
+            type="email"
+            label="Email"
+            name="attendeeEmail"
+            data-id="email"
+            required
+            max-length="254"
+            value={attendeeEmail}
+            onchange={handleEmailChange}
+          ></lightning-input>
+          <template lwc:if={formError}>
+            <p
+              class="slds-text-color_error slds-m-top_small"
+              data-id="form-error"
+              role="alert"
+            >
+              {formError}
+            </p>
+          </template>
+          <lightning-button
+            class="slds-m-top_medium slds-show"
+            variant="brand"
+            label="Register"
+            data-id="submit"
+            disabled={submitting}
+            onclick={handleRegister}
+          ></lightning-button>
+        </template>
+      </template>
+    </div>
+  </article>
+</template>
