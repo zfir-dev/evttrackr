@@ -1,0 +1,35 @@
+<!--
+    Public registration page for the EvtTrackr Salesforce Site.
+    Renders the evtRegister Lightning web component through Lightning Out.
+    Query string: ?eventId=...
+-->
+<apex:page
+    showHeader="false"
+    sidebar="false"
+    standardStylesheets="false"
+    applyHtmlTag="false"
+    applyBodyTag="false"
+    docType="html-5.0"
+    cache="false"
+>
+    <html lang="en">
+        <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <title>Event registration</title>
+            <apex:slds />
+        </head>
+        <body class="slds-scope">
+            <main id="evt-root" class="slds-p-around_medium"></main>
+            <apex:includeLightning />
+            <script>
+                (function () {
+                    var value = '{!JSENCODE($CurrentPage.parameters.eventId)}';
+                    $Lightning.use('c:EvtTrackrOut', function () {
+                        $Lightning.createComponent('c:evtRegister', { eventId: value }, 'evt-root');
+                    });
+                })();
+            </script>
+        </body>
+    </html>
+</apex:page>

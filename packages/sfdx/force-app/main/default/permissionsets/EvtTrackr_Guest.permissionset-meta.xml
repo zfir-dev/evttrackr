@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>EvtRegistrationController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>For the EvtTrackr Site guest user only. Grants the public registration and ticket pages and the one Apex controller behind them. Grants no object or field access: the controller reads open events and creates tickets itself and returns only the fields the pages show.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>EvtTrackr Guest</label>
+    <pageAccesses>
+        <apexPage>EvtRegister</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
+    <pageAccesses>
+        <apexPage>EvtTicket</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
+</PermissionSet>
