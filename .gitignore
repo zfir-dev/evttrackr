@@ -1,2 +1,14 @@
 # MacOS system files
 .DS_Store
+
+# Editor settings: keep only the shared files
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# Salesforce and Node tooling caches
+.sf/
+.sfdx/
+node_modules/
+coverage/
