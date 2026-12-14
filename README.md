@@ -31,3 +31,10 @@ npm run test:sfdx    # Apex tests in your default org (needs the Salesforce CLI,
 
 Earlier versions were a Django app (`packages/app`) that synced to Salesforce.
 It has been replaced by the native Salesforce app and removed.
+
+## License
+
+EvtTrackr is free and open source under the [MIT License](LICENSE). The
+bundled QR code library (qrcode-generator by Kazuhiko Arase) is also MIT
+licensed; its licence is in
+`packages/sfdx/force-app/main/default/staticresources/qrcodegen/LICENSE`.

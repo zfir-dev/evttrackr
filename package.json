@@ -11,5 +11,5 @@
   "workspaces": [
     "packages/sfdx"
   ],
-  "license": "ISC"
+  "license": "MIT"
 }
