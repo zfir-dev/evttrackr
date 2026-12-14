@@ -2,11 +2,15 @@
   "packageDirectories": [
     {
       "path": "force-app",
-      "default": true
+      "default": true,
+      "package": "EvtTrackr",
+      "versionName": "Native app",
+      "versionNumber": "1.0.0.NEXT",
+      "versionDescription": "Events, public registration, QR code tickets and mobile check-in, native on Salesforce."
     }
   ],
   "name": "evttrackr",
   "namespace": "",
   "sfdcLoginUrl": "https://login.salesforce.com",
-  "sourceApiVersion": "59.0"
+  "sourceApiVersion": "68.0"
 }
